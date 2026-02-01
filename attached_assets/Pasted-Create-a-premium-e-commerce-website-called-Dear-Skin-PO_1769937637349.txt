@@ -1,0 +1,92 @@
+Create a premium e-commerce website called “Dear Skin”.
+
+POSITIONING
+Dear Skin is a curated skincare boutique specializing in exotic and Asian skincare (Korean & Japanese brands).
+The brand is not a marketplace: it is an expert curator.
+The tone is minimal, refined, educational, and premium.
+No aggressive marketing. No discount language.
+
+TARGET
+Skincare-aware users who want Asian skincare without having to research everything themselves.
+
+DESIGN DIRECTION
+- Clean, premium, editorial layout
+- White background, soft neutral tones
+- Modern typography (sans-serif, high readability)
+- Generous white space
+- Calm, clinical but elegant aesthetic
+- Mobile-first
+
+SITE STRUCTURE (MANDATORY)
+
+1. HOMEPAGE
+Sections in this exact order:
+- Hero section with the headline:
+  “Asian skincare, curated with intention.”
+  Subtext: “A selective edit of Korean and Japanese skincare, chosen for performance, formulation, and skin compatibility.”
+
+- Why Asian Skincare
+  Short editorial section explaining why Asian skincare excels (formulation, skin barrier focus, innovation).
+
+- Shop by Skin Concern
+  Cards linking to:
+  Acne & breakouts
+  Sensitive skin
+  Barrier repair
+  Hyperpigmentation
+  Glow & texture
+
+- Curated Brands
+  Display 6–8 brands maximum with short descriptions.
+
+- Featured Routines
+  3 routines displayed as systems, not individual products.
+
+- Editorial / Education
+  Links to guides, routines, and ingredient explanations.
+
+- Trust & Authenticity
+  Original products, direct sourcing, expert selection.
+
+2. ROUTINES PAGES
+Create a dedicated “Routines” section.
+Each routine page includes:
+- Who the routine is for
+- Step-by-step routine (Cleanser → Treatment → Moisturizer → SPF)
+- Explanation of why each step matters
+- Selected products integrated naturally
+
+3. PRODUCT PAGES
+Each product page must follow this structure:
+- Short product introduction
+- Why this product exists
+- Key ingredients (explained simply)
+- Skin types & concerns
+- How to use
+- Where it fits in a routine
+
+No hype. No exaggerated claims.
+
+4. EDUCATION / GUIDES
+Create an “Education” section including:
+- Ingredient guides
+- Differences between Asian and Western skincare
+- Common skincare mistakes
+
+5. ABOUT / WHY DEAR SKIN
+Explain:
+- The curation philosophy
+- Why these brands are chosen
+- The expertise behind the selection
+
+STYLE RULES
+- Calm, confident, expert tone
+- No emojis
+- No sales pressure
+- No influencer language
+
+OUTPUT
+Generate:
+- Page layouts
+- Section titles
+- Placeholder copy aligned with this positioning
