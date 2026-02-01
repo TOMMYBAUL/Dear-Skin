@@ -7,6 +7,7 @@ import {
   Leaf,
   Shield,
   Sparkles,
+  Heart,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -19,101 +20,67 @@ type SkinConcern = {
   icon: React.ReactNode;
 };
 
-type Brand = {
-  name: string;
-  region: "Korea" | "Japan";
-  note: string;
-};
-
-type Routine = {
-  title: string;
-  slug: string;
-  for: string;
-  steps: string[];
-};
-
 const concerns: SkinConcern[] = [
   {
     title: "Acne & breakouts",
     slug: "acne-breakouts",
-    description:
-      "Calm active congestion without stripping the barrier. Focus: gentle cleansing + targeted treatment.",
-    icon: <Sparkles className="h-4 w-4" aria-hidden="true" />,
+    description: "Calm active congestion without stripping the barrier. Focus: gentle cleansing + targeted treatment.",
+    icon: <Sparkles className="h-4 w-4" />,
   },
   {
     title: "Sensitive skin",
     slug: "sensitive-skin",
-    description:
-      "Lower irritation risk with fewer variables, barrier-first actives, and fragrance-free options.",
-    icon: <Leaf className="h-4 w-4" aria-hidden="true" />,
+    description: "Lower irritation risk with fewer variables, barrier-first actives, and fragrance-free options.",
+    icon: <Leaf className="h-4 w-4" />,
   },
   {
     title: "Barrier repair",
     slug: "barrier-repair",
-    description:
-      "Rebuild comfort and resilience with ceramides, fatty acids, and humectants that hold water well.",
-    icon: <Shield className="h-4 w-4" aria-hidden="true" />,
+    description: "Rebuild comfort and resilience with ceramides, fatty acids, and humectants.",
+    icon: <Shield className="h-4 w-4" />,
   },
   {
     title: "Hyperpigmentation",
     slug: "hyperpigmentation",
-    description:
-      "Brighten uneven tone thoughtfully. Focus: melanin-safe actives, consistent SPF, and patience.",
-    icon: <Sparkles className="h-4 w-4" aria-hidden="true" />,
+    description: "Brighten uneven tone thoughtfully. Focus: melanin-safe actives and consistent SPF.",
+    icon: <Sparkles className="h-4 w-4" />,
   },
   {
     title: "Glow & texture",
     slug: "glow-texture",
-    description:
-      "Smooth surface texture and restore clarity with controlled exfoliation and steady hydration.",
-    icon: <Sparkles className="h-4 w-4" aria-hidden="true" />,
+    description: "Smooth surface texture and restore clarity with controlled exfoliation and hydration.",
+    icon: <Heart className="h-4 w-4 fill-brand-pink text-brand-pink" />,
   },
 ];
 
-const brands: Brand[] = [
+const brands = [
   {
     name: "Hada Labo",
     region: "Japan",
     note: "Hydration fundamentals. Simple formulas built around humectants and skin comfort.",
+    why: "Unrivaled humectant layering."
   },
   {
     name: "Anua",
     region: "Korea",
     note: "Minimal, soothing routines. Known for gentle toners and calming daily essentials.",
+    why: "Exceptional heartleaf sourcing."
   },
   {
     name: "Beauty of Joseon",
     region: "Korea",
     note: "Modern hanbang-inspired care with elegant textures and barrier-friendly actives.",
+    why: "Perfect balance of tradition and tech."
   },
   {
     name: "SKIN1004",
     region: "Korea",
     note: "Sensitive-skin favorites, centella-forward formulas, and clean, light textures.",
-  },
-  {
-    name: "Curel",
-    region: "Japan",
-    note: "Barrier-first care. Ceramide-focused options for dryness and reactivity.",
-  },
-  {
-    name: "Rohto Mentholatum",
-    region: "Japan",
-    note: "Clinically minded staples. High-performance sunscreens and well-engineered treatments.",
-  },
-  {
-    name: "Round Lab",
-    region: "Korea",
-    note: "Comforting hydration with a clean finish. Great for daily layers without heaviness.",
-  },
-  {
-    name: "Kracie",
-    region: "Japan",
-    note: "Quiet innovation. Cleansers and masks that respect the skin barrier.",
+    why: "The gold standard for pure centella."
   },
 ];
 
-const routines: Routine[] = [
+const routines = [
   {
     title: "Calm & Clear",
     slug: "calm-clear",
@@ -126,172 +93,66 @@ const routines: Routine[] = [
     for: "Tightness, flaking, or sensitivity from over-exfoliation or stress.",
     steps: ["Cleanser", "Treatment", "Moisturizer", "SPF"],
   },
-  {
-    title: "Even Tone",
-    slug: "even-tone",
-    for: "Uneven tone and post-blemish marks, approached steadily and safely.",
-    steps: ["Cleanser", "Treatment", "Moisturizer", "SPF"],
-  },
 ];
 
-const editorials = [
-  {
-    title: "Ingredient guide: Centella Asiatica",
-    slug: "centella-guide",
-    description:
-      "What it is, what it does, and when it makes sense in a routine. Calm, not hype.",
-  },
-  {
-    title: "Asian vs Western skincare: a practical difference",
-    slug: "asian-vs-western",
-    description:
-      "Formulation philosophy, layering, and why barrier focus changes outcomes over time.",
-  },
-  {
-    title: "Common skincare mistakes (and quiet fixes)",
-    slug: "common-mistakes",
-    description:
-      "Over-cleansing, too many actives, inconsistent SPF. Simple adjustments with real impact.",
-  },
-];
+function HeartIcon() {
+  return <Heart className="h-3 w-3 fill-brand-pink text-brand-pink inline-block mb-1" />;
+}
+
+function SectionHeading({ title, subtitle, centered = false }: { title: string; subtitle?: string; centered?: boolean }) {
+  return (
+    <div className={centered ? "text-center" : ""}>
+      <div className="flex items-center gap-2 mb-2 justify-center lg:justify-start">
+         <div className="h-[1px] w-8 bg-brand-pink" />
+         <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-semibold">The Edit</span>
+      </div>
+      <h2 className="font-serif text-3xl md:text-4xl tracking-tight text-foreground" data-testid="text-section-title">
+        {title}
+      </h2>
+      {subtitle && <p className="mt-4 text-muted-foreground max-w-2xl mx-auto lg:mx-0">{subtitle}</p>}
+    </div>
+  );
+}
 
 function TopNav() {
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-40 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70 border-b border-brand-pink/10">
       <div className="ds-container">
-        <div className="flex h-16 items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Link href="/">
-              <a className="group inline-flex items-baseline gap-2" data-testid="link-home">
-                <span className="font-serif text-lg tracking-tight text-foreground" data-testid="text-brand">
-                  Dear Skin
-                </span>
-                <span className="text-xs text-muted-foreground">Curated</span>
-              </a>
-            </Link>
-          </div>
+        <div className="flex h-20 items-center justify-between">
+          <Link href="/">
+            <a className="flex flex-col items-start group" data-testid="link-home">
+              <div className="flex items-center gap-1.5">
+                <span className="font-sans text-2xl font-black tracking-tight uppercase" data-testid="text-brand">Dear Skin</span>
+                <Heart className="h-4 w-4 fill-brand-pink text-brand-pink -mt-1" />
+              </div>
+              <div className="h-1 w-full bg-brand-pink mt-[-2px] scale-x-100 origin-left transition-transform" />
+              <span className="text-[10px] uppercase tracking-[0.3em] font-medium text-muted-foreground mt-1">Korean Cosmetics</span>
+            </a>
+          </Link>
 
-          <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
-            <Link href="/routines">
-              <a
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                data-testid="link-routines"
-              >
-                Routines
-              </a>
-            </Link>
-            <Link href="/education">
-              <a
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                data-testid="link-education"
-              >
-                Education
-              </a>
-            </Link>
-            <Link href="/about">
-              <a
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                data-testid="link-about"
-              >
-                About
-              </a>
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <Button
-              variant="secondary"
-              className="hidden sm:inline-flex"
-              data-testid="button-open-education"
-              asChild
-            >
-              <Link href="/education">
-                <a data-testid="link-open-education">Read the guides</a>
-              </Link>
-            </Button>
-            <Button data-testid="button-shop" asChild>
-              <Link href="/products/dear-skin-starter-set">
-                <a className="inline-flex items-center gap-2" data-testid="link-shop">
-                  Shop
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+            {["Routines", "Education", "About"].map((item) => (
+              <Link key={item} href={`/${item.toLowerCase()}`}>
+                <a className="text-[11px] uppercase tracking-[0.2em] font-semibold text-muted-foreground hover:text-brand-pink transition-colors">
+                  {item}
                 </a>
               </Link>
-            </Button>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-4">
+             <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-brand-pink">
+                <Heart className="h-5 w-5" />
+             </Button>
+             <Button data-testid="button-shop" className="bg-foreground text-background hover:bg-brand-pink transition-colors px-6" asChild>
+                <Link href="/products/dear-skin-starter-set">
+                   <a className="text-[11px] uppercase tracking-[0.15em] font-bold">Shop The Edit</a>
+                </Link>
+             </Button>
           </div>
         </div>
       </div>
     </header>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="border-t bg-background">
-      <div className="ds-container py-10">
-        <div className="grid gap-8 md:grid-cols-3">
-          <div>
-            <div className="font-serif text-base" data-testid="text-footer-brand">
-              Dear Skin
-            </div>
-            <p className="mt-2 text-sm text-muted-foreground" data-testid="text-footer-note">
-              A curated skincare boutique focused on compatibility, formulation, and quiet performance.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-6 md:col-span-2">
-            <div>
-              <div className="text-sm font-medium" data-testid="text-footer-section-shop">
-                Explore
-              </div>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                <li>
-                  <Link href="/routines">
-                    <a className="ds-link" data-testid="link-footer-routines">
-                      Routines
-                    </a>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/education">
-                    <a className="ds-link" data-testid="link-footer-education">
-                      Education
-                    </a>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/about">
-                    <a className="ds-link" data-testid="link-footer-about">
-                      About
-                    </a>
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <div className="text-sm font-medium" data-testid="text-footer-section-trust">
-                Standards
-              </div>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                <li className="flex items-center gap-2" data-testid="text-footer-standard-0">
-                  <CheckCircle2 className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                  Original products, direct sourcing
-                </li>
-                <li className="flex items-center gap-2" data-testid="text-footer-standard-1">
-                  <CheckCircle2 className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                  Expert selection, clear guidance
-                </li>
-                <li className="flex items-center gap-2" data-testid="text-footer-standard-2">
-                  <CheckCircle2 className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                  Calm tone, no pressure
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div className="mt-10 text-xs text-muted-foreground" data-testid="text-footer-disclaimer">
-          This is a prototype experience. Product details and availability are placeholders for design review.
-        </div>
-      </div>
-    </footer>
   );
 }
 
@@ -301,467 +162,255 @@ export default function Home() {
       <TopNav />
 
       <main>
-        <section className="ds-surface ds-grain border-b">
-          <div className="ds-container py-14 sm:py-18 lg:py-24">
-            <div className="grid items-start gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <Badge
-                  variant="secondary"
-                  className="border border-border/60 bg-background/70"
-                  data-testid="badge-positioning"
-                >
-                  Curated Korean + Japanese skincare
-                </Badge>
-
-                <h1
-                  className="mt-5 font-serif text-4xl leading-[1.07] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
-                  data-testid="text-hero-headline"
-                >
-                  Asian skincare, curated with intention.
-                </h1>
-                <p
-                  className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
-                  data-testid="text-hero-subtext"
-                >
-                  A selective edit of Korean and Japanese skincare, chosen for performance, formulation, and skin
-                  compatibility.
-                </p>
-
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <Button size="lg" data-testid="button-hero-shop" asChild>
-                    <Link href="/products/dear-skin-starter-set">
-                      <a className="inline-flex items-center gap-2" data-testid="link-hero-shop">
-                        Explore the edit
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    </Link>
-                  </Button>
-                  <Button
-                    size="lg"
-                    variant="secondary"
-                    className="border border-border/60 bg-background/80"
-                    data-testid="button-hero-routines"
-                    asChild
-                  >
-                    <Link href="/routines">
-                      <a className="inline-flex items-center gap-2" data-testid="link-hero-routines">
-                        Browse routines
-                        <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    </Link>
-                  </Button>
-                </div>
-
-                <div className="mt-8 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
-                  {["Barrier-first curation", "Transparent routines", "Authenticity standards"].map((t, i) => (
-                    <div
-                      key={t}
-                      className="rounded-xl border bg-background/70 p-4 shadow-sm"
-                      data-testid={`card-hero-pillar-${i}`}
-                    >
-                      <div className="text-sm font-medium text-foreground">{t}</div>
-                      <div className="mt-1 text-xs text-muted-foreground">Designed for daily consistency.</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="lg:col-span-5">
-                <div className="rounded-2xl border bg-background/70 p-5 shadow-md" data-testid="card-hero-panel">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <div className="text-xs text-muted-foreground" data-testid="text-hero-panel-label">
-                        Todays focus
-                      </div>
-                      <div className="mt-1 font-serif text-2xl tracking-tight" data-testid="text-hero-panel-title">
-                        A routine you can keep.
-                      </div>
-                    </div>
-                    <BookOpen className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-                  </div>
-
-                  <div className="mt-5 space-y-4">
-                    {["Cleanser", "Treatment", "Moisturizer", "SPF"].map((step, idx) => (
-                      <div
-                        key={step}
-                        className="flex items-center justify-between rounded-xl border bg-background/60 px-4 py-3"
-                        data-testid={`row-hero-step-${idx}`}
-                      >
-                        <div className="text-sm text-foreground">{step}</div>
-                        <div className="text-xs text-muted-foreground">Suggested options inside</div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-6">
-                    <Button
-                      className="w-full"
-                      variant="secondary"
-                      data-testid="button-hero-panel-open"
-                      asChild
-                    >
-                      <Link href="/routines/barrier-reset">
-                        <a className="inline-flex items-center justify-center gap-2" data-testid="link-hero-panel-open">
-                          View a featured routine
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                      </Link>
+        {/* HERO SECTION */}
+        <section className="relative overflow-hidden pt-16 pb-24 lg:pt-32 lg:pb-40">
+           <div className="absolute top-0 right-0 w-1/2 h-full bg-brand-pink-soft -z-10 translate-x-1/4 skew-x-12 opacity-50" />
+           <div className="ds-container">
+              <div className="max-w-3xl">
+                 <div className="flex items-center gap-3 mb-8">
+                    <HeartIcon />
+                    <span className="text-[11px] uppercase tracking-[0.3em] font-bold text-brand-pink">Editor's Intention</span>
+                 </div>
+                 <h1 className="font-serif text-5xl md:text-7xl leading-[1.1] tracking-tighter text-foreground mb-8">
+                    Asian skincare, <br />
+                    <span className="relative">
+                       curated with heart.
+                       <div className="absolute bottom-2 left-0 w-full h-2 bg-brand-pink/20 -z-10" />
+                    </span>
+                 </h1>
+                 <div className="ds-editor-note mb-10 text-lg">
+                    “Korean & Japanese skincare — selected like an editor, not an algorithm.”
+                 </div>
+                 <p className="text-xl text-muted-foreground leading-relaxed mb-10 max-w-xl">
+                    A selective edit of formulas chosen for performance, formulation, and skin compatibility. We edit, exclude, and simplify so you don't have to.
+                 </p>
+                 <div className="flex flex-wrap gap-4">
+                    <Button size="lg" className="bg-foreground text-background px-10 h-14 rounded-none text-xs uppercase tracking-[0.2em] font-bold">
+                       Explore The Collection
                     </Button>
-                  </div>
-                </div>
-
-                <div className="mt-5 grid grid-cols-2 gap-4">
-                  {["Korea", "Japan"].map((t, i) => (
-                    <div
-                      key={t}
-                      className="rounded-2xl border bg-background/70 p-4 shadow-sm"
-                      data-testid={`card-hero-region-${i}`}
-                    >
-                      <div className="text-xs text-muted-foreground">Focus</div>
-                      <div className="mt-1 text-sm font-medium">{t}</div>
-                      <div className="mt-2 text-xs text-muted-foreground">Performance, texture, and barrier respect.</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-b">
-          <div className="ds-container py-14">
-            <div className="grid gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <h2 className="font-serif text-2xl tracking-tight" data-testid="text-why-title">
-                  Why Asian skincare
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground" data-testid="text-why-body">
-                  The best Korean and Japanese skincare tends to be quietly systematic: barrier-first formulations,
-                  refined textures that encourage daily consistency, and meaningful innovation in delivery and sunscreen
-                  technology. Dear Skin curates with compatibility in mindbecause performance depends on what you can
-                  actually keep using.
-                </p>
-              </div>
-              <div className="lg:col-span-7">
-                <div className="ds-grid sm:grid-cols-3">
-                  {[
-                    {
-                      title: "Formulation discipline",
-                      body: "Balanced actives, elegant textures, fewer unnecessary irritants.",
-                      icon: <Shield className="h-4 w-4" aria-hidden="true" />,
-                    },
-                    {
-                      title: "Barrier focus",
-                      body: "Hydration + lipids first. Strong barrier, better tolerance.",
-                      icon: <Leaf className="h-4 w-4" aria-hidden="true" />,
-                    },
-                    {
-                      title: "Practical innovation",
-                      body: "Delivery systems and sunscreens designed for real wear.",
-                      icon: <Sparkles className="h-4 w-4" aria-hidden="true" />,
-                    },
-                  ].map((f, i) => (
-                    <Card
-                      key={f.title}
-                      className="rounded-2xl border bg-background p-5 shadow-sm"
-                      data-testid={`card-why-${i}`}
-                    >
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <span className="text-muted-foreground">{f.icon}</span>
-                        <span>{f.title}</span>
-                      </div>
-                      <p className="mt-3 text-sm text-muted-foreground">{f.body}</p>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-b">
-          <div className="ds-container py-14">
-            <div className="flex items-end justify-between gap-6">
-              <div>
-                <h2 className="font-serif text-2xl tracking-tight" data-testid="text-concerns-title">
-                  Shop by skin concern
-                </h2>
-                <p className="mt-2 text-sm text-muted-foreground" data-testid="text-concerns-subtitle">
-                  A starting point, not a rabbit hole. Each edit prioritizes compatibility and routine fit.
-                </p>
-              </div>
-              <Link href="/education">
-                <a
-                  className="hidden items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors md:inline-flex"
-                  data-testid="link-concerns-education"
-                >
-                  Learn how we choose
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </Link>
-            </div>
-
-            <div className="mt-8 ds-grid sm:grid-cols-2 lg:grid-cols-3">
-              {concerns.map((c) => (
-                <Link key={c.slug} href={`/products/${c.slug}`}>
-                  <a
-                    className="group rounded-2xl border bg-background p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5"
-                    data-testid={`card-concern-${c.slug}`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <span className="text-muted-foreground">{c.icon}</span>
-                        <span>{c.title}</span>
-                      </div>
-                      <ArrowRight
-                        className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <p className="mt-3 text-sm text-muted-foreground">{c.description}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {["Routine fit", "Gentle actives", "Barrier support"].map((t, i) => (
-                        <Badge
-                          key={t}
-                          variant="secondary"
-                          className="border border-border/60 bg-background"
-                          data-testid={`badge-concern-${c.slug}-${i}`}
-                        >
-                          {t}
-                        </Badge>
-                      ))}
-                    </div>
-                  </a>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="border-b">
-          <div className="ds-container py-14">
-            <h2 className="font-serif text-2xl tracking-tight" data-testid="text-brands-title">
-              Curated brands
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-muted-foreground" data-testid="text-brands-subtitle">
-              Six to eight brands at a time. We keep the edit tight so recommendations stay coherent and routines stay
-              simple.
-            </p>
-
-            <div className="mt-8 ds-grid sm:grid-cols-2 lg:grid-cols-4">
-              {brands.slice(0, 8).map((b, i) => (
-                <Card
-                  key={b.name}
-                  className="rounded-2xl border bg-background p-6 shadow-sm"
-                  data-testid={`card-brand-${i}`}
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <div className="text-sm font-medium" data-testid={`text-brand-name-${i}`}>
-                        {b.name}
-                      </div>
-                      <div className="mt-1 text-xs text-muted-foreground" data-testid={`text-brand-region-${i}`}>
-                        {b.region}
-                      </div>
-                    </div>
-                    <Badge
-                      variant="secondary"
-                      className="border border-border/60 bg-background"
-                      data-testid={`badge-brand-${i}`}
-                    >
-                      {b.region}
-                    </Badge>
-                  </div>
-                  <p className="mt-3 text-sm text-muted-foreground" data-testid={`text-brand-note-${i}`}>
-                    {b.note}
-                  </p>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="border-b">
-          <div className="ds-container py-14">
-            <div className="flex items-end justify-between gap-6">
-              <div>
-                <h2 className="font-serif text-2xl tracking-tight" data-testid="text-routines-title">
-                  Featured routines
-                </h2>
-                <p className="mt-2 text-sm text-muted-foreground" data-testid="text-routines-subtitle">
-                  Systems, not hauls. Each routine is a clean sequence with a reason behind every step.
-                </p>
-              </div>
-              <Link href="/routines">
-                <a
-                  className="hidden items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors md:inline-flex"
-                  data-testid="link-routines-all"
-                >
-                  View all routines
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </Link>
-            </div>
-
-            <div className="mt-8 ds-grid lg:grid-cols-3">
-              {routines.map((r, i) => (
-                <Card
-                  key={r.slug}
-                  className="group rounded-2xl border bg-background p-6 shadow-sm transition-all hover:shadow-md"
-                  data-testid={`card-routine-${r.slug}`}
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <div className="font-serif text-xl tracking-tight" data-testid={`text-routine-title-${i}`}>
-                        {r.title}
-                      </div>
-                      <p className="mt-2 text-sm text-muted-foreground" data-testid={`text-routine-for-${i}`}>
-                        {r.for}
-                      </p>
-                    </div>
-                    <div
-                      className="rounded-xl border bg-background/70 px-3 py-2 text-xs text-muted-foreground"
-                      data-testid={`badge-routine-steps-${i}`}
-                    >
-                      4 steps
-                    </div>
-                  </div>
-
-                  <div className="mt-5 grid gap-2">
-                    {r.steps.map((s, idx) => (
-                      <div
-                        key={s}
-                        className="flex items-center justify-between rounded-xl border bg-background/60 px-4 py-3"
-                        data-testid={`row-routine-${r.slug}-${idx}`}
-                      >
-                        <div className="text-sm text-foreground">{s}</div>
-                        <div className="text-xs text-muted-foreground">Recommended options</div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-6">
-                    <Button
-                      className="w-full"
-                      variant="secondary"
-                      data-testid={`button-open-routine-${r.slug}`}
-                      asChild
-                    >
-                      <Link href={`/routines/${r.slug}`}>
-                        <a
-                          className="inline-flex items-center justify-center gap-2"
-                          data-testid={`link-open-routine-home-${r.slug}`}
-                        >
-                          View routine
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                      </Link>
+                    <Button size="lg" variant="ghost" className="px-10 h-14 rounded-none text-xs uppercase tracking-[0.2em] font-bold border border-foreground/10">
+                       Our Philosophy
                     </Button>
+                 </div>
+              </div>
+           </div>
+        </section>
+
+        {/* STATEMENT 1 */}
+        <div className="ds-divider-pink" />
+        <section className="py-20 text-center bg-white">
+           <div className="ds-container">
+              <h3 className="font-serif text-4xl md:text-5xl italic tracking-tight text-foreground/80">
+                 “Fewer products. Better skin.”
+              </h3>
+           </div>
+        </section>
+        <div className="ds-divider-pink" />
+
+        {/* WHY ASIAN SKINCARE */}
+        <section className="py-24 bg-brand-pink-soft/30">
+          <div className="ds-container">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
+               <div className="relative">
+                  <div className="aspect-[4/5] bg-muted overflow-hidden">
+                     <div className="w-full h-full bg-gradient-to-br from-brand-pink/20 to-brand-pink/5 flex items-center justify-center">
+                        <Heart className="h-32 w-32 text-brand-pink/20" />
+                     </div>
                   </div>
-                </Card>
-              ))}
+                  <div className="absolute -bottom-6 -right-6 bg-white p-8 shadow-xl max-w-xs border border-brand-pink/20">
+                     <p className="text-sm italic font-serif leading-relaxed">
+                        “We believe that skincare is a language of self-respect. We choose products that speak it fluently.”
+                     </p>
+                  </div>
+               </div>
+               <div>
+                  <SectionHeading 
+                     title="The Philosophy of Barrier Respect" 
+                     subtitle="Asian skincare excels where others overwhelm. It's about formulation discipline, humectant layering, and innovation that respects the skin's biological boundary."
+                  />
+                  <div className="mt-12 space-y-8">
+                     {[
+                        { title: "Formulation Discipline", desc: "Balanced actives that perform without aggression." },
+                        { title: "Barrier Focus", desc: "Hydration and lipids first. A strong barrier is a resilient one." },
+                        { title: "Practical Innovation", desc: "Sunscreens and delivery systems designed for real life." }
+                     ].map((item, i) => (
+                        <div key={i} className="flex gap-4">
+                           <div className="h-6 w-6 rounded-full bg-brand-pink/20 flex items-center justify-center flex-shrink-0 mt-1">
+                              <HeartIcon />
+                           </div>
+                           <div>
+                              <h4 className="font-bold text-sm uppercase tracking-widest mb-2">{item.title}</h4>
+                              <p className="text-muted-foreground text-sm">{item.desc}</p>
+                           </div>
+                        </div>
+                     ))}
+                  </div>
+               </div>
             </div>
           </div>
         </section>
 
-        <section className="border-b">
-          <div className="ds-container py-14">
-            <div className="flex items-end justify-between gap-6">
-              <div>
-                <h2 className="font-serif text-2xl tracking-tight" data-testid="text-education-title">
-                  Editorial / education
-                </h2>
-                <p className="mt-2 max-w-2xl text-sm text-muted-foreground" data-testid="text-education-subtitle">
-                  Educational notes to help you choose welland simplify the rest.
-                </p>
-              </div>
-              <Link href="/education">
-                <a
-                  className="hidden items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors md:inline-flex"
-                  data-testid="link-education-all"
-                >
-                  All guides
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </Link>
-            </div>
-
-            <div className="mt-8 ds-grid lg:grid-cols-3">
-              {editorials.map((e, i) => (
-                <Link key={e.slug} href={`/education/${e.slug}`}>
-                  <a
-                    className="group rounded-2xl border bg-background p-6 shadow-sm transition-all hover:shadow-md"
-                    data-testid={`card-editorial-${e.slug}`}
-                  >
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="font-serif text-xl tracking-tight" data-testid={`text-editorial-title-${i}`}>
-                        {e.title}
-                      </div>
-                      <ChevronRight
-                        className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <p className="mt-3 text-sm text-muted-foreground" data-testid={`text-editorial-desc-${i}`}>
-                      {e.description}
-                    </p>
-                  </a>
-                </Link>
-              ))}
+        {/* SHOP BY CONCERN */}
+        <section className="py-24 bg-white">
+          <div className="ds-container">
+            <SectionHeading 
+               title="Shop by Intention" 
+               subtitle="A starting point, not a rabbit hole. We've simplified the selection process into 5 core skin intentions."
+            />
+            <div className="mt-16 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
+               {concerns.map((c) => (
+                  <Link key={c.slug} href={`/products/${c.slug}`}>
+                     <a className="group text-center">
+                        <div className="aspect-square bg-brand-pink-soft rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-pink transition-colors">
+                           <div className="text-foreground transition-transform group-hover:scale-110">{c.icon}</div>
+                        </div>
+                        <h4 className="font-serif text-xl mb-2 group-hover:text-brand-pink transition-colors">{c.title}</h4>
+                        <div className="h-[1px] w-4 bg-brand-pink mx-auto mb-4 scale-x-0 group-hover:scale-x-100 transition-transform" />
+                        <p className="text-xs text-muted-foreground line-clamp-2">{c.description}</p>
+                     </a>
+                  </Link>
+               ))}
             </div>
           </div>
         </section>
 
-        <section>
-          <div className="ds-container py-14">
-            <div className="grid gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <h2 className="font-serif text-2xl tracking-tight" data-testid="text-trust-title">
-                  Trust & authenticity
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground" data-testid="text-trust-body">
-                  Dear Skin is not a marketplace. We keep the assortment small, source carefully, and build routines like
-                  an editor: intentionally and with context. Youll see what a product does, why it exists, and where it
-                  fitswithout sales pressure.
-                </p>
-              </div>
-              <div className="lg:col-span-7">
-                <div className="ds-grid sm:grid-cols-2">
-                  {[
-                    {
-                      title: "Original products",
-                      body: "Direct sourcing and careful supply chains. No grey market ambiguity.",
-                    },
-                    {
-                      title: "Expert selection",
-                      body: "Chosen for formulation quality, routine compatibility, and real-world tolerance.",
-                    },
-                    {
-                      title: "Education-first",
-                      body: "Guides and routines explain the why, so choices feel straightforward.",
-                    },
-                    {
-                      title: "No hype",
-                      body: "Calm, clinical language. We describe what a product isnot who it makes you.",
-                    },
-                  ].map((t, i) => (
-                    <Card
-                      key={t.title}
-                      className="rounded-2xl border bg-background p-6 shadow-sm"
-                      data-testid={`card-trust-${i}`}
-                    >
-                      <div className="text-sm font-medium">{t.title}</div>
-                      <p className="mt-2 text-sm text-muted-foreground">{t.body}</p>
-                    </Card>
-                  ))}
+        {/* STATEMENT 2 */}
+        <div className="ds-divider-pink" />
+        <section className="py-20 text-center bg-brand-pink-soft/20">
+           <div className="ds-container">
+              <h3 className="font-serif text-4xl md:text-5xl italic tracking-tight text-foreground/80">
+                 “Compatibility over intensity.”
+              </h3>
+           </div>
+        </section>
+        <div className="ds-divider-pink" />
+
+        {/* CURATED BRANDS */}
+        <section className="py-24 bg-white">
+          <div className="ds-container">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+               <SectionHeading 
+                  title="The Curated Edit" 
+                  subtitle="We only represent brands that pass our formulation audit. Six to eight names, chosen for consistent quality."
+               />
+               <Button variant="link" className="text-brand-pink hover:text-foreground p-0 h-auto font-bold uppercase tracking-widest text-xs">
+                  View All Brands <ArrowRight className="h-4 w-4 ml-2" />
+               </Button>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+               {brands.map((b, i) => (
+                  <div key={i} className="group border-t border-brand-pink/20 pt-8">
+                     <div className="flex justify-between items-start mb-4">
+                        <h4 className="font-serif text-2xl">{b.name}</h4>
+                        <span className="text-[10px] uppercase tracking-widest text-brand-pink font-bold">{b.region}</span>
+                     </div>
+                     <p className="text-sm text-muted-foreground mb-6 leading-relaxed">{b.note}</p>
+                     <div className="bg-brand-pink-soft p-4 rounded-sm">
+                        <span className="text-[10px] uppercase tracking-widest font-bold text-foreground mb-2 block">Why we picked this</span>
+                        <p className="text-xs italic text-muted-foreground">{b.why}</p>
+                     </div>
+                  </div>
+               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FEATURED ROUTINES */}
+        <section className="py-24 bg-foreground text-background">
+          <div className="ds-container">
+             <div className="max-w-2xl mb-16">
+                <div className="flex items-center gap-3 mb-6">
+                   <Heart className="h-3 w-3 fill-brand-pink text-brand-pink" />
+                   <span className="text-[11px] uppercase tracking-[0.3em] font-bold text-brand-pink">Systemic Care</span>
                 </div>
-              </div>
-            </div>
+                <h2 className="font-serif text-4xl md:text-6xl tracking-tight mb-8">Systems, not hauls.</h2>
+                <p className="text-lg text-background/60">
+                   Each routine is a clean sequence with a specific reason behind every step. We don't sell products; we sell consistency.
+                </p>
+             </div>
+             
+             <div className="grid lg:grid-cols-2 gap-16">
+                {routines.map((r, i) => (
+                   <div key={i} className="relative group">
+                      <div className="border border-background/10 p-10 hover:border-brand-pink transition-colors">
+                         <div className="flex justify-between items-start mb-8">
+                            <h3 className="font-serif text-3xl">{r.title}</h3>
+                            <ArrowRight className="h-6 w-6 text-brand-pink group-hover:translate-x-2 transition-transform" />
+                         </div>
+                         <p className="text-background/50 mb-10">{r.for}</p>
+                         <div className="space-y-4">
+                            {r.steps.map((step, idx) => (
+                               <div key={idx} className="flex items-center gap-4 text-xs uppercase tracking-widest font-bold">
+                                  <span className="text-brand-pink">0{idx+1}</span>
+                                  <span className="text-background/80">{step}</span>
+                               </div>
+                            ))}
+                         </div>
+                         <div className="mt-12 bg-white/5 p-6 border-l-2 border-brand-pink">
+                            <span className="text-[10px] uppercase tracking-widest text-brand-pink mb-2 block">The Editor's Take</span>
+                            <p className="text-sm italic text-background/70">“The perfect entry point for those seeking clarity without the risk of over-exfoliation.”</p>
+                         </div>
+                      </div>
+                   </div>
+                ))}
+             </div>
           </div>
         </section>
       </main>
 
-      <Footer />
+      <footer className="bg-white pt-24 pb-12 border-t border-brand-pink/20">
+         <div className="ds-container">
+            <div className="grid lg:grid-cols-4 gap-16 mb-20">
+               <div className="lg:col-span-1">
+                  <Link href="/">
+                     <a className="flex flex-col items-start mb-6">
+                        <div className="flex items-center gap-1.5">
+                           <span className="font-sans text-xl font-black tracking-tight uppercase">Dear Skin</span>
+                           <Heart className="h-3 w-3 fill-brand-pink text-brand-pink" />
+                        </div>
+                        <span className="text-[8px] uppercase tracking-[0.3em] font-medium text-muted-foreground mt-1">Korean Cosmetics</span>
+                     </a>
+                  </Link>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                     A boutique edit of Korean and Japanese skincare. Curated with intention, heart, and clinical honesty.
+                  </p>
+               </div>
+               <div className="lg:col-span-3 grid grid-cols-2 md:grid-cols-3 gap-12">
+                  <div>
+                     <h5 className="text-[10px] uppercase tracking-widest font-black mb-6">Curation</h5>
+                     <ul className="space-y-4 text-sm text-muted-foreground">
+                        <li><Link href="/routines"><a className="hover:text-brand-pink">Routines</a></Link></li>
+                        <li><Link href="/education"><a className="hover:text-brand-pink">Education</a></Link></li>
+                        <li><Link href="/about"><a className="hover:text-brand-pink">The Audit</a></Link></li>
+                     </ul>
+                  </div>
+                  <div>
+                     <h5 className="text-[10px] uppercase tracking-widest font-black mb-6">Support</h5>
+                     <ul className="space-y-4 text-sm text-muted-foreground">
+                        <li><a href="#" className="hover:text-brand-pink">Concierge</a></li>
+                        <li><a href="#" className="hover:text-brand-pink">Shipping</a></li>
+                        <li><a href="#" className="hover:text-brand-pink">Returns</a></li>
+                     </ul>
+                  </div>
+                  <div>
+                     <h5 className="text-[10px] uppercase tracking-widest font-black mb-6">Contact</h5>
+                     <ul className="space-y-4 text-sm text-muted-foreground">
+                        <li><a href="#" className="hover:text-brand-pink">Journal</a></li>
+                        <li><a href="#" className="hover:text-brand-pink">Instagram</a></li>
+                        <li><a href="#" className="hover:text-brand-pink">Press</a></li>
+                     </ul>
+                  </div>
+               </div>
+            </div>
+            <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-brand-pink/10 gap-6">
+               <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">© 2026 Dear Skin. Curated with Heart.</p>
+               <div className="flex gap-8">
+                  <a href="#" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground hover:text-brand-pink">Privacy</a>
+                  <a href="#" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground hover:text-brand-pink">Terms</a>
+               </div>
+            </div>
+         </div>
+      </footer>
     </div>
   );
 }
